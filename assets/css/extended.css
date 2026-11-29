@@ -5,6 +5,15 @@ PaperMod 会自动加载 assets/css/extended/*.css
 
 /* 在此处添加你的自定义 CSS */
 
+/* 文章页正文下方的分类 / 系列行（layouts/_partials/extend_post_content.html） */
+.post-taxonomies {
+  margin-top: var(--content-gap);
+}
+
+.post-taxonomies .post-taxonomy-line + .post-taxonomy-line {
+  margin-top: 2px;
+}
+
 /* 示例：代码块字体大小 */
 /* pre code { font-size: 0.9em; } */
 

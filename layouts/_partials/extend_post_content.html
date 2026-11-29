@@ -1,0 +1,17 @@
+{{- /* 文章正文下方的分类 / 系列信息（覆盖主题同名扩展点，位于标签页脚上方） */ -}}
+{{- $categories := .GetTerms "categories" -}}
+{{- $series := .GetTerms "series" -}}
+{{- if or $categories $series }}
+<div class="post-meta post-taxonomies">
+  {{- with $categories }}
+  <div class="post-taxonomy-line">
+    分类：{{ range $i, $term := . }}{{ if $i }} · {{ end }}<a href="{{ $term.Permalink }}">{{ $term.LinkTitle }}</a>{{ end }}
+  </div>
+  {{- end }}
+  {{- with $series }}
+  <div class="post-taxonomy-line">
+    系列：{{ range $i, $term := . }}{{ if $i }} · {{ end }}<a href="{{ $term.Permalink }}">{{ $term.LinkTitle }}</a>{{ end }}
+  </div>
+  {{- end }}
+</div>
+{{- end }}
